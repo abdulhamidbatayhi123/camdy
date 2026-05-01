@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camdy — Generative CAD/CAM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div class="ambient">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="grid-noise"></div>
+    </div>
+
+    <header class="topnav">
+        <div class="brand">
+            <div class="brand-mark"></div>
+            <span class="brand-text">Camdy</span>
+            <span class="brand-tag">v2 · prototype</span>
+        </div>
+        <div class="topnav-actions">
+            <button class="ghost-btn" id="recentsBtn" title="Recent designs">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </button>
+            <button class="ghost-btn" id="themeToggle" title="Toggle theme">
+                <svg class="theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                <svg class="theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <section class="act act-intent" id="actIntent" data-active="true">
+        <div class="intent-stage">
+            <h1 class="intent-headline"><span class="head-accent">What</span> do you want to design?</h1>
+            <p class="intent-sub">A prompt, an image, a video — Camdy will plan it with you.</p>
+
+            <form class="intent-prompt" id="intentForm" autocomplete="off">
+                <div class="prompt-shell">
+                    <button type="button" class="prompt-icon-btn" id="intentUploadBtn" title="Attach image / video / STEP">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
+                    </button>
+                    <textarea id="intentInput" class="prompt-input" placeholder="A 20-tooth spur gear with a 12mm bore for a 5HP transmission…" rows="1"></textarea>
+                    <button type="submit" class="prompt-send" id="intentSendBtn" title="Start design">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </button>
+                </div>
+
+                <div class="intent-attachments" id="intentAttachments" hidden></div>
+
+                <div class="intent-modes">
+                    <button type="button" class="mode-chip" data-mode="design" data-rigor="maker" data-active="true"><span class="chip-icon">◇</span> Design something</button>
+                    <button type="button" class="mode-chip" data-mode="manufacture" data-rigor="cam_only"><span class="chip-icon">⚙</span> Manufacture my CAD</button>
+                    <button type="button" class="mode-chip" data-mode="design" data-rigor="tutor"><span class="chip-icon">✦</span> Explain for class</button>
+                    <button type="button" class="mode-chip" data-mode="design" data-rigor="engineer"><span class="chip-icon">⏣</span> Production part</button>
+                </div>
+            </form>
+
+            <div class="intent-foot">
+                <span class="foot-dot"></span>
+                <span id="connStatus">Ready</span>
+                <span class="foot-sep">·</span>
+                <a class="foot-link" href="#" id="useMockLink">try in mock mode</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="act act-plan" id="actPlan">
+        <aside class="plan-chat">
+            <div class="chat-header">
+                <button class="ghost-btn small" id="backToIntent">←</button>
+                <span class="chat-title">Design conversation</span>
+            </div>
+            <div class="chat-thread" id="chatThread"></div>
+            <div class="chat-reasoning" id="chatReasoning" hidden>
+                <span class="reasoning-dot"></span>
+                <span class="reasoning-text" id="reasoningText">Thinking…</span>
+            </div>
+            <div class="chat-suggestions" id="chatSuggestions" hidden></div>
+            <form class="chat-input" id="chatForm">
+                <textarea id="chatInput" placeholder="Refine, change, or answer…" rows="1"></textarea>
+                <button type="submit" class="prompt-send small" title="Send">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+            </form>
+        </aside>
+
+        <main class="plan-card-stage">
+            <article class="plan-card" id="planCard" data-empty="true">
+                <header class="plan-card-head">
+                    <div class="plan-card-id">
+                        <span class="id-badge" id="planIdBadge">plan_—</span>
+                        <span class="rev-badge" id="planRevBadge">rev 0</span>
+                    </div>
+                    <div class="plan-card-title">
+                        <span class="title-eyebrow">Design Plan</span>
+                        <h2 id="planPartName">Awaiting intent…</h2>
+                        <p id="planDescription"></p>
+                    </div>
+                </header>
+
+                <section class="plan-section">
+                    <h3 class="plan-section-title">Engineering</h3>
+                    <div class="plan-grid">
+                        <div class="plan-row" data-field="material">
+                            <span class="row-label">Material</span>
+                            <div class="chip-stack" id="planMaterialChips"></div>
+                        </div>
+                        <div class="plan-row" data-field="dimensions">
+                            <span class="row-label">Envelope</span>
+                            <div class="chip-stack" id="planDimsChips"></div>
+                        </div>
+                        <div class="plan-row" data-field="tolerance">
+                            <span class="row-label">Tolerance</span>
+                            <div class="chip-stack" id="planTolChips"></div>
+                        </div>
+                        <div class="plan-row" data-field="process">
+                            <span class="row-label">Process</span>
+                            <div class="chip-stack" id="planProcessChips"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="plan-section">
+                    <h3 class="plan-section-title">CAD operations <span class="section-hint">drag to reorder</span></h3>
+                    <ol class="op-list" id="planCADList"></ol>
+                </section>
+
+                <section class="plan-section collapsible">
+                    <button class="plan-section-title collapsible-toggle" id="camToggle">
+                        <span>CAM strategy</span>
+                        <svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="collapsible-body" id="camBody">
+                        <ol class="op-list" id="planCAMList"></ol>
+                        <p class="cam-meta"><span id="camPostInfo">grbl post</span><span class="foot-sep">·</span><span id="camStockInfo">stock —</span></p>
+                    </div>
+                </section>
+
+                <footer class="plan-card-foot">
+                    <button class="ghost-btn" id="planEditMore">Add operation</button>
+                    <button class="primary-btn" id="planLockBtn">
+                        Looks good — build it
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </button>
+                </footer>
+            </article>
+        </main>
+    </section>
+
+    <section class="act act-build" id="actBuild">
+        <div class="build-statusbar">
+            <button class="ghost-btn small" id="backToPlan">←</button>
+            <span class="status-id" id="buildPlanId">plan_—</span>
+            <span class="status-part" id="buildPartName">—</span>
+            <div class="status-progress">
+                <span class="progress-track"><span class="progress-fill" id="progressFill"></span></span>
+                <span class="progress-label" id="progressLabel">0/0</span>
+            </div>
+        </div>
+
+        <div class="build-stage">
+            <div class="hologram-pane">
+                <div class="pane-tools">
+                    <button class="tool-btn" id="resetViewBtn">Reset view</button>
+                    <button class="tool-btn" id="wireframeBtn">Wireframe</button>
+                    <button class="tool-btn" id="scrubBtn">Scrub</button>
+                </div>
+                <canvas id="hologramCanvas"></canvas>
+                <div class="hologram-caption" id="hologramCaption">
+                    <span class="caption-op" id="captionOp">Awaiting build…</span>
+                    <span class="caption-skill" id="captionSkill"></span>
+                </div>
+            </div>
+
+            <aside class="build-rail">
+                <div class="rail-section">
+                    <h4 class="rail-title">Pipeline</h4>
+                    <ol class="stage-list">
+                        <li class="stage" data-stage="intent" data-status="done"><span class="stage-bullet"></span><span class="stage-name">Intent</span><span class="stage-time" id="stageIntentTime">—</span></li>
+                        <li class="stage" data-stage="plan" data-status="done"><span class="stage-bullet"></span><span class="stage-name">Plan</span><span class="stage-time" id="stagePlanTime">—</span></li>
+                        <li class="stage" data-stage="cad" data-status="active"><span class="stage-bullet"></span><span class="stage-name">CAD</span><span class="stage-time" id="stageCADTime">—</span></li>
+                        <li class="stage" data-stage="verify" data-status="pending"><span class="stage-bullet"></span><span class="stage-name">Verify</span><span class="stage-time" id="stageVerifyTime">—</span></li>
+                        <li class="stage" data-stage="cam" data-status="pending"><span class="stage-bullet"></span><span class="stage-name">CAM</span><span class="stage-time" id="stageCAMTime">—</span></li>
+                    </ol>
+                </div>
+                <div class="rail-section">
+                    <h4 class="rail-title">Operations</h4>
+                    <ol class="op-stream" id="opStream"></ol>
+                </div>
+                <div class="rail-section">
+                    <h4 class="rail-title">Reasoning</h4>
+                    <div class="reasoning-stream" id="reasoningStream"></div>
+                </div>
+            </aside>
+        </div>
+
+        <div class="build-toast" id="buildToast" hidden></div>
+    </section>
+
+    <input type="file" id="fileInput" accept="image/*,video/*,.step,.stl,.iges" hidden>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+</body>
+</html>

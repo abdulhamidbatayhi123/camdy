@@ -1,0 +1,12 @@
+{
+  "name": "cam-cad-frontend-tests",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test:frontend": "vitest run"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.1",
+    "vitest": "^2.1.1"
+  }
+}

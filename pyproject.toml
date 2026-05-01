@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cam-cad"
+version = "0.1.0"
+description = "Intelligent Agentic CAD-CAM System — Translates natural language into manufacturable mechanical components"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Abdulhamid Batayhi"}
+]
+
+dependencies = [
+    "cadquery>=2.4",
+    "google-genai>=1.0",
+    "google-cloud-aiplatform>=1.70.0",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "websockets>=12.0",
+    "python-dotenv>=1.0",
+    "numpy>=1.26",
+    "aiofiles>=23.0",
+    "trimesh>=4.0",
+    "pyrender>=0.1.45",
+    "Pillow>=10.0",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

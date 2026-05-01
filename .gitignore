@@ -1,0 +1,42 @@
+# Environment
+.env
+.env.local
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.pytest_cache/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Generated output
+output/
+*.step
+*.stp
+*.stl
+*.glb
+*.nc
+*.gcode
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Local notes / scratch
+scratch/
+TODO.local.md

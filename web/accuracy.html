@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camdy — Accuracy Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <style>
+        body { overflow: auto; }
+        .accuracy-page {
+            position: fixed; inset: 56px 0 0 0;
+            overflow-y: auto;
+            padding: 24px;
+        }
+        .acc-shell { max-width: 1080px; margin: 0 auto; }
+        .acc-hero { padding: 24px 0 12px; }
+        .acc-hero h1 {
+            font-family: var(--font-serif);
+            font-size: 36px; font-weight: 600; letter-spacing: -0.01em;
+            margin-bottom: 8px;
+        }
+        .acc-hero p { color: var(--text-2); }
+        .acc-meta {
+            display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;
+            font-family: var(--font-mono); font-size: 11px; color: var(--text-3);
+        }
+        .acc-meta span {
+            padding: 4px 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-pill);
+        }
+
+        .acc-headline {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px; margin: 24px 0;
+        }
+        .stat-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+        }
+        .stat-label {
+            font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em;
+            color: var(--text-3); text-transform: uppercase;
+        }
+        .stat-value {
+            font-family: var(--font-serif); font-size: 36px; font-weight: 600;
+            margin-top: 6px; color: var(--text-1);
+        }
+        .stat-value.accent { color: var(--accent); }
+        .stat-value.warn { color: var(--accent-warn); }
+        .stat-value.error { color: var(--accent-error); }
+        .stat-sub { color: var(--text-3); font-size: 12px; margin-top: 2px; }
+
+        .acc-section { margin-top: 32px; }
+        .acc-section h2 {
+            font-family: var(--font-serif); font-size: 22px; font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .cat-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+        }
+        .cat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+        }
+        .cat-name {
+            font-size: 13px; font-weight: 600; color: var(--text-1);
+            text-transform: capitalize;
+        }
+        .cat-bar {
+            margin-top: 8px;
+            height: 4px; border-radius: 999px; background: var(--bg-glass);
+            overflow: hidden;
+        }
+        .cat-bar-fill {
+            display: block; height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        }
+        .cat-stats {
+            margin-top: 6px;
+            font-family: var(--font-mono); font-size: 11px; color: var(--text-3);
+        }
+
+        table.results {
+            width: 100%; border-collapse: collapse;
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        table.results th {
+            text-align: left;
+            padding: 10px 14px;
+            font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+            color: var(--text-3); text-transform: uppercase;
+            border-bottom: 1px solid var(--border);
+        }
+        table.results td {
+            padding: 10px 14px;
+            font-size: 13px; color: var(--text-2);
+            border-bottom: 1px solid var(--border);
+        }
+        table.results tr:last-child td { border-bottom: none; }
+        table.results tr:hover td { background: var(--bg-glass); }
+        .pill {
+            display: inline-block; padding: 2px 10px;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-mono); font-size: 11px;
+        }
+        .pill.pass { background: var(--accent-soft); color: var(--accent); }
+        .pill.fail { background: rgba(248, 113, 113, 0.14); color: var(--accent-error); }
+        .pill.err  { background: rgba(251, 191, 36, 0.14); color: var(--accent-warn); }
+
+        .score-bar {
+            display: inline-block; width: 60px; height: 4px;
+            background: var(--bg-glass); border-radius: 999px;
+            overflow: hidden; vertical-align: middle; margin-right: 8px;
+        }
+        .score-bar-fill {
+            display: block; height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        }
+
+        .empty-state {
+            padding: 60px 30px;
+            text-align: center;
+            color: var(--text-3);
+        }
+        .empty-state code {
+            font-family: var(--font-mono); font-size: 12px;
+            background: var(--bg-card); padding: 4px 10px;
+            border-radius: 6px; color: var(--text-2);
+            border: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <header class="topnav">
+        <div class="brand">
+            <div class="brand-mark"></div>
+            <span class="brand-text">Camdy</span>
+            <span class="brand-tag">accuracy harness</span>
+        </div>
+        <div class="topnav-actions">
+            <a href="/" class="ghost-btn" title="Back to designer">← Designer</a>
+            <button class="ghost-btn" id="themeToggle" title="Toggle theme">
+                <svg class="theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                <svg class="theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="accuracy-page">
+        <div class="acc-shell">
+            <section class="acc-hero">
+                <h1>Accuracy Harness</h1>
+                <p>Per-part comparison against hand-authored ground-truth meshes. The harness drives Camdy on each prompt offline (heuristic plan path), accumulates the candidate mesh, and scores it on bbox / volume / voxel-IoU / mesh quality.</p>
+                <div class="acc-meta" id="reportMeta">Loading…</div>
+            </section>
+
+            <section class="acc-headline" id="headlineStats"></section>
+
+            <section class="acc-section">
+                <h2>By category</h2>
+                <div class="cat-grid" id="catGrid"></div>
+            </section>
+
+            <section class="acc-section">
+                <h2>Results</h2>
+                <table class="results">
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Part</th>
+                            <th>Prompt</th>
+                            <th>Score</th>
+                            <th>BBox err</th>
+                            <th>Vol err</th>
+                            <th>IoU</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTable"></tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+
+    <script>
+    function loadTheme() {
+        const t = localStorage.getItem('camdy.theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+    }
+    document.getElementById('themeToggle').onclick = () => {
+        const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('camdy.theme', next);
+    };
+
+    function pct(x) { return (x * 100).toFixed(1) + '%'; }
+    function fmt(n, dp = 2) { return n == null ? '—' : Number(n).toFixed(dp); }
+
+    function statusPill(r) {
+        if (!r.success) return '<span class="pill err">err</span>';
+        if (r.accuracy && r.accuracy.passed) return '<span class="pill pass">pass</span>';
+        return '<span class="pill fail">fail</span>';
+    }
+
+    function scoreBar(score) {
+        if (score == null) return '—';
+        const w = Math.max(0, Math.min(1, score)) * 100;
+        return `<span class="score-bar"><span class="score-bar-fill" style="width:${w}%"></span></span>${fmt(score, 2)}`;
+    }
+
+    function render(report) {
+        const meta = document.getElementById('reportMeta');
+        meta.innerHTML = `
+            <span>started ${report.started_at?.slice(0, 19) || '—'}</span>
+            <span>finished ${report.finished_at?.slice(0, 19) || '—'}</span>
+            <span>${report.total_parts} parts × ${report.total_runs} runs</span>
+        `;
+
+        const passed = report.passed_runs || 0;
+        const total = report.total_runs || 1;
+        const passClass = report.pass_rate >= 0.8 ? 'accent'
+                        : report.pass_rate >= 0.5 ? 'warn' : 'error';
+        document.getElementById('headlineStats').innerHTML = `
+            <div class="stat-card">
+                <div class="stat-label">Pass rate</div>
+                <div class="stat-value ${passClass}">${pct(report.pass_rate || 0)}</div>
+                <div class="stat-sub">${passed} of ${total} runs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Parts covered</div>
+                <div class="stat-value">${report.total_parts}</div>
+                <div class="stat-sub">v1 target: 30</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total runs</div>
+                <div class="stat-value">${total}</div>
+                <div class="stat-sub">~3 prompts × ${report.total_parts} parts</div>
+            </div>
+        `;
+
+        const cats = report.summary_by_category || {};
+        document.getElementById('catGrid').innerHTML = Object.entries(cats).map(([cat, s]) => `
+            <div class="cat-card">
+                <div class="cat-name">${cat.replace('_', ' ')}</div>
+                <div class="cat-bar"><span class="cat-bar-fill" style="width:${(s.pass_rate || 0) * 100}%"></span></div>
+                <div class="cat-stats">${s.passed}/${s.runs} pass · ${s.part_count} parts</div>
+            </div>
+        `).join('');
+
+        const tbody = document.getElementById('resultsTable');
+        tbody.innerHTML = (report.results || []).map(r => {
+            const a = r.accuracy || {};
+            return `
+                <tr>
+                    <td>${statusPill(r)}</td>
+                    <td><code>${r.part_id}</code></td>
+                    <td style="color:var(--text-3); max-width: 240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${r.prompt}</td>
+                    <td>${r.success ? scoreBar(a.score) : '—'}</td>
+                    <td>${a.bbox_error_max_mm != null ? fmt(a.bbox_error_max_mm, 2) + 'mm' : '—'}</td>
+                    <td>${a.volume_error_pct != null ? fmt(a.volume_error_pct, 1) + '%' : '—'}</td>
+                    <td>${a.voxel_iou != null ? fmt(a.voxel_iou, 2) : '—'}</td>
+                    <td style="font-family:var(--font-mono);font-size:11px;color:var(--text-3);">${fmt(r.elapsed_seconds, 1)}s</td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function renderEmpty() {
+        document.getElementById('reportMeta').innerHTML = '';
+        document.getElementById('headlineStats').innerHTML = '';
+        document.getElementById('catGrid').innerHTML = '';
+        document.getElementById('resultsTable').innerHTML = `
+            <tr><td colspan="8">
+                <div class="empty-state">
+                    <p>No accuracy report found.</p>
+                    <p style="margin-top:14px">Run the harness:</p>
+                    <p style="margin-top:8px"><code>python -m src.eval.accuracy_harness</code></p>
+                </div>
+            </td></tr>`;
+    }
+
+    loadTheme();
+    fetch('/runs/accuracy_report.json', { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : Promise.reject(r.status))
+        .then(render)
+        .catch(() => renderEmpty());
+    </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+# VCS
+.git
+.gitignore
+.gitattributes
+
+# Python
+__pycache__
+*.py[cod]
+*.egg-info
+.pytest_cache
+.venv
+venv
+env
+
+# Node (frontend tooling, not needed in image)
+node_modules
+package-lock.json
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Generated / large artifacts
+output
+*.step
+*.stp
+*.stl
+*.glb
+*.nc
+*.gcode
+
+# IDE / OS
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+*.swp
+
+# Docs that don't need to be in the image (README is copied for pip install -e .)
+BUILD_LOG.md
+STATE.md
+CAMDY_V2_BLUEPRINT.md
+FLOW_ENGINEERING_*.md
+WAVE_3_DELIVERY_SUMMARY.md
+docs
+
+# Local files
+scratch
+TODO.local.md
