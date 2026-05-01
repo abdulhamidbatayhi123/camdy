@@ -9,7 +9,7 @@
  * URL when the frontend is hosted separately (e.g. GitHub Pages â†’ Cloud Run).
  *
  * Examples:
- *   window.CAMDY_BACKEND_URL = "";                                 // same-origin
- *   window.CAMDY_BACKEND_URL = ""; // split deploy
+ *   window.CAMDY_BACKEND_URL = "https://camdy-engine-u6vqwnieqq-uc.a.run.app";                                 // same-origin
+ *   window.CAMDY_BACKEND_URL = "https://camdy-engine-u6vqwnieqq-uc.a.run.app"; // split deploy
  * â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-window.CAMDY_BACKEND_URL = "";
+window.CAMDY_BACKEND_URL = "https://camdy-engine-u6vqwnieqq-uc.a.run.app";
