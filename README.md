@@ -7,12 +7,12 @@
 A multi-agent pipeline that turns a natural-language brief into a manufacturable
 mechanical part, with a measurable accuracy benchmark to back the claim.
 
-[![accuracy](https://img.shields.io/badge/benchmark-100%25%20pass%20%C2%B7%20mean%200.94-2ea043)](output/accuracy_report.json)
-[![tests](https://img.shields.io/badge/tests-47%2F47%20passing-2ea043)](#testing)
+[![accuracy](https://img.shields.io/badge/benchmark-100%25%20pass%20%C2%B7%20mean%200.94-2ea043)](docs/accuracy_report.json)
+[![tests](https://img.shields.io/badge/v2%20tests-47%2F47%20passing-2ea043)](#testing)
 [![python](https://img.shields.io/badge/python-3.10%2B-3776ab)](pyproject.toml)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[Live demo](#live-demo) · [Architecture](#architecture) · [Accuracy benchmark](#accuracy-benchmark) · [Quick start](#quick-start)
+[Architecture](#architecture) · [Accuracy benchmark](#accuracy-benchmark) · [Quick start](#quick-start)
 
 </div>
 
@@ -20,8 +20,8 @@ mechanical part, with a measurable accuracy benchmark to back the claim.
 
 ## What this is
 
-Camdy is the first integrated multi-agent CAD/CAM system I'm aware of that ships
-with a **measurable geometric-accuracy benchmark**. You type what you want; the
+Camdy is a multi-agent CAD/CAM system with a **measurable geometric-accuracy
+benchmark**. You type what you want; the
 system drafts an editable engineering plan; you accept or tweak it; a sequence
 of deterministic skills builds the part, voxel-by-voxel, in a hologram viewport;
 the same skills emit collision-checked G-code on the way out.
@@ -29,31 +29,7 @@ the same skills emit collision-checked G-code on the way out.
 Most "AI CAD" demos stop at "look, it generated a STEP file." Camdy commits to
 a number: against nine hand-authored reference parts, the pipeline currently
 hits **100 % pass rate, mean composite score 0.94, median 1.00.** The benchmark
-runs offline on every PR.
-
-## Live demo
-
-> Coming with the v1 deploy — see [DEPLOY.md](DEPLOY.md). The Hugging Face Space
-> is the single-URL portfolio link; Cloud Run hosts the backend; GitHub Pages
-> serves the static frontend.
-
-| Surface | Link |
-|---|---|
-| Hugging Face Space (single URL, end-to-end) | _pending deploy_ |
-| Frontend (GitHub Pages) | _pending deploy_ |
-| Backend (Cloud Run) | _pending deploy_ |
-| 60-second screen recording | [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) |
-
-## Screenshots
-
-> Drop your captures into `docs/screenshots/` and the README will render them.
-
-| | |
-|---|---|
-| ![Hologram viewport](docs/screenshots/hologram.png) | ![Plan card](docs/screenshots/plan.png) |
-| The hologram viewport — incremental GLB build with a per-feature dissolve shader. | The editable plan card — the "design contract" between the user and the agents. |
-| ![Accuracy dashboard](docs/screenshots/accuracy.png) | ![End-to-end run](docs/screenshots/run.png) |
-| `/tests/accuracy` — the harness output, rendered. 27/27 runs pass. | A full conversation: prompt → plan → build → CAM. |
+runs offline in about 30 seconds.
 
 ## Architecture
 
@@ -101,7 +77,7 @@ Three architectural decisions worth flagging:
    ground-truth meshes built from `union`/`difference` actually align with what
    the skills produce.
 
-3. **The harness is offline by default.** A 27-run accuracy sweep on every PR
+3. **The harness is offline by default.** A 27-run accuracy sweep
    would burn LLM quota fast. The deterministic
    `IntentAgent.synthetic_brief_from_text` + `draft_plan_heuristic()` pair lets
    the harness run with no network, no API keys, and reproducible numbers.
@@ -161,7 +137,7 @@ backend, useful for screenshotting.
 ## Testing
 
 ```bash
-python -m pytest -v              # 47/47
+python -m pytest tests/test_v2_phase1.py tests/test_v2_phase3.py tests/test_v2_phase4.py tests/test_models.py   # 47/47
 python -m src.eval.accuracy_harness   # 27/27, ~30s
 ```
 
@@ -172,6 +148,10 @@ python -m src.eval.accuracy_harness   # 27/27, ~30s
 | `test_v2_phase4.py` | 10 / 10 |
 | `test_models.py` | 13 / 13 |
 | Accuracy harness | **27 / 27** |
+
+The table covers the current (v2) pipeline. Three older tests of the v1 server API still fail and
+need updating. The last benchmark run is saved in [docs/accuracy_report.json](docs/accuracy_report.json);
+it uses the offline planner, not a language model.
 
 ## Repo layout
 
@@ -188,7 +168,7 @@ tests/
   reference_parts/  9 hand-authored ground-truth specs
   test_v2_*.py      Unit tests
 output/           Per-run artifacts + accuracy_report.json
-docs/             Write-up, demo script, CV blurb, screenshots
+docs/             Write-up, saved benchmark report
 ```
 
 ## Status & roadmap
@@ -210,8 +190,7 @@ for session-by-session diary entries.
 - [`FLOW_ENGINEERING_PATTERNS.md`](FLOW_ENGINEERING_PATTERNS.md),
   [`FLOW_ENGINEERING_IMPLEMENTATION.md`](FLOW_ENGINEERING_IMPLEMENTATION.md) —
   the deterministic-by-default architecture.
-- [`docs/WRITEUP.md`](docs/WRITEUP.md) — the LinkedIn / Medium write-up.
-- [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) — 60-second demo shot list.
+- [`docs/WRITEUP.md`](docs/WRITEUP.md) — the project write-up.
 - [`DEPLOY.md`](DEPLOY.md) — Cloud Run, GitHub Pages, Hugging Face Space steps.
 
 ## License

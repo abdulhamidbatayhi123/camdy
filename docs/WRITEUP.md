@@ -20,7 +20,7 @@ a composite of bounding-box error, volume error, Hausdorff distance, and
 voxel IoU.
 
 The current numbers: **27 of 27 runs pass. Mean composite score 0.94. Median
-1.00.** The benchmark runs offline on every commit, in about 30 seconds, no
+1.00.** The benchmark runs offline, in about 30 seconds, no
 LLM quota required.
 
 This post is about the three architectural decisions that got it there.
@@ -90,7 +90,7 @@ fix unlocks five problems, you found the actual bug, not the symptom.
 
 ## 3. The benchmark has to run offline, or it doesn't run
 
-Running an accuracy sweep on every commit is the whole point — the moment
+Running an accuracy sweep after each change is the whole point — the moment
 "did this PR break the gear?" becomes a one-line question, the rest of the
 work gets honest. But a 27-run sweep through a real LLM pipeline costs real
 quota. So I built two parallel paths through the system:

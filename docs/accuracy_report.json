@@ -1,0 +1,855 @@
+{
+  "started_at": "2026-12-23T12:48:07.370078+00:00",
+  "finished_at": "2026-12-23T12:48:29.790805+00:00",
+  "total_parts": 9,
+  "total_runs": 27,
+  "passed_runs": 27,
+  "pass_rate": 1.0,
+  "summary_by_category": {
+    "structural": {
+      "part_count": 1,
+      "runs": 3,
+      "passed": 3,
+      "pass_rate": 1.0
+    },
+    "print_native": {
+      "part_count": 2,
+      "runs": 6,
+      "passed": 6,
+      "pass_rate": 1.0
+    },
+    "enclosure": {
+      "part_count": 2,
+      "runs": 6,
+      "passed": 6,
+      "pass_rate": 1.0
+    },
+    "mechanical": {
+      "part_count": 4,
+      "runs": 12,
+      "passed": 12,
+      "pass_rate": 1.0
+    }
+  },
+  "results": [
+    {
+      "part_id": "struct.bracket_l_60x80",
+      "prompt": "Make a lightweight L-bracket with 60mm and 80mm legs, 30mm wide, 5mm thick.",
+      "success": true,
+      "accuracy": {
+        "part_id": "struct.bracket_l_60x80",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 1.0000000000000004,
+        "volume_error_pct": 4.440892098500626e-14,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 528,
+        "ground_truth_face_count": 536,
+        "hausdorff_mm": 5.70286680264359,
+        "voxel_iou": 1.0,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.9999999999999996,
+        "notes": [
+          "Feature counts not yet auto-computed in v1."
+        ]
+      },
+      "error": null,
+      "elapsed_seconds": 1.136
+    },
+    {
+      "part_id": "struct.bracket_l_60x80",
+      "prompt": "Design an L-shaped mounting bracket: 60x80mm, 30mm width, 5mm walls, with two M6 holes per leg and a weight-saving pocket.",
+      "success": true,
+      "accuracy": {
+        "part_id": "struct.bracket_l_60x80",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 1.0000000000000004,
+        "volume_error_pct": 4.440892098500626e-14,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 528,
+        "ground_truth_face_count": 536,
+        "hausdorff_mm": 6.151733468870924,
+        "voxel_iou": 1.0,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.9999999999999996,
+        "notes": [
+          "Feature counts not yet auto-computed in v1."
+        ]
+      },
+      "error": null,
+      "elapsed_seconds": 1.138
+    },
+    {
+      "part_id": "struct.bracket_l_60x80",
+      "prompt": "I want a 60x80mm L-bracket, 5mm thick, 30mm wide, lightweight, four mounting holes.",
+      "success": true,
+      "accuracy": {
+        "part_id": "struct.bracket_l_60x80",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 1.0000000000000004,
+        "volume_error_pct": 4.440892098500626e-14,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 528,
+        "ground_truth_face_count": 536,
+        "hausdorff_mm": 5.696655765405615,
+        "voxel_iou": 1.0,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.9999999999999996,
+        "notes": [
+          "Feature counts not yet auto-computed in v1."
+        ]
+      },
+      "error": null,
+      "elapsed_seconds": 1.125
+    },
+    {
+      "part_id": "print.calibration_cube_20",
+      "prompt": "Make a standard 20mm 3D-printer calibration cube with X, Y, Z embossed on three faces.",
+      "success": true,
+      "accuracy": {
+        "part_id": "print.calibration_cube_20",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 0.9952845492169891,
+        "volume_error_pct": 0.4715450783010944,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 60,
+        "ground_truth_face_count": 48,
+        "hausdorff_mm": 3.227282257674493,
+        "voxel_iou": 1.0,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.9882113730424726,
+        "notes": []
+      },
+      "error": null,
+      "elapsed_seconds": 0.129
+    },
+    {
+      "part_id": "print.calibration_cube_20",
+      "prompt": "Design a 20\u00d720\u00d720mm calibration cube with letter markers on the X, Y, Z faces.",
+      "success": true,
+      "accuracy": {
+        "part_id": "print.calibration_cube_20",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 0.9952845492169891,
+        "volume_error_pct": 0.4715450783010944,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 60,
+        "ground_truth_face_count": 48,
+        "hausdorff_mm": 3.1390074546758515,
+        "voxel_iou": 1.0,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.9882113730424726,
+        "notes": []
+      },
+      "error": null,
+      "elapsed_seconds": 0.123
+    },
+    {
+      "part_id": "print.calibration_cube_20",
+      "prompt": "I need an XYZ calibration cube, 20mm, for FDM print testing.",
+      "success": true,
+      "accuracy": {
+        "part_id": "print.calibration_cube_20",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 0.9952845492169891,
+        "volume_error_pct": 0.4715450783010944,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 60,
+        "ground_truth_face_count": 48,
+        "hausdorff_mm": 3.7059618556810614,
+        "voxel_iou": 1.0,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.9882113730424726,
+        "notes": []
+      },
+      "error": null,
+      "elapsed_seconds": 0.109
+    },
+    {
+      "part_id": "enc.electronics_box_60x40",
+      "prompt": "Design a small electronics enclosure: 60x40x25mm outer, 2mm walls, with corner screw bosses.",
+      "success": true,
+      "accuracy": {
+        "part_id": "enc.electronics_box_60x40",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 1.0,
+        "volume_error_pct": 0.0,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 396,
+        "ground_truth_face_count": 396,
+        "hausdorff_mm": 5.499834377034812,
+        "voxel_iou": 1.0,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 1.0,
+        "notes": [
+          "Feature counts not yet auto-computed in v1."
+        ]
+      },
+      "error": null,
+      "elapsed_seconds": 0.951
+    },
+    {
+      "part_id": "enc.electronics_box_60x40",
+      "prompt": "Make a project box for an Arduino Nano. Outer 60x40x25mm, 2mm walls, four corner screw holes for the lid.",
+      "success": true,
+      "accuracy": {
+        "part_id": "enc.electronics_box_60x40",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 1.0,
+        "volume_error_pct": 0.0,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 396,
+        "ground_truth_face_count": 396,
+        "hausdorff_mm": 6.620736254992786,
+        "voxel_iou": 1.0,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 1.0,
+        "notes": [
+          "Feature counts not yet auto-computed in v1."
+        ]
+      },
+      "error": null,
+      "elapsed_seconds": 1.186
+    },
+    {
+      "part_id": "enc.electronics_box_60x40",
+      "prompt": "I want a 60x40x25mm electronics box, hollow with 2mm walls, four M3 screw bosses.",
+      "success": true,
+      "accuracy": {
+        "part_id": "enc.electronics_box_60x40",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 1.0,
+        "volume_error_pct": 0.0,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 396,
+        "ground_truth_face_count": 396,
+        "hausdorff_mm": 5.633899513128318,
+        "voxel_iou": 1.0,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 1.0,
+        "notes": [
+          "Feature counts not yet auto-computed in v1."
+        ]
+      },
+      "error": null,
+      "elapsed_seconds": 1.168
+    },
+    {
+      "part_id": "mech.flange_4bolt_d80",
+      "prompt": "Design an 80mm-diameter round flange, 8mm thick, with four M6 bolt holes on a 60mm pitch circle and a 30mm central bore.",
+      "success": true,
+      "accuracy": {
+        "part_id": "mech.flange_4bolt_d80",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 1.0000760042541348,
+        "volume_error_pct": 0.0076004254134787175,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 1232,
+        "ground_truth_face_count": 1168,
+        "hausdorff_mm": 5.5312929062283605,
+        "voxel_iou": 1.0,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.9999049946823315,
+        "notes": [
+          "Feature counts not yet auto-computed in v1."
+        ]
+      },
+      "error": null,
+      "elapsed_seconds": 1.595
+    },
+    {
+      "part_id": "mech.flange_4bolt_d80",
+      "prompt": "Make a 4-bolt flange: 80 OD, 30 center bore, four M6 holes on 60 PCD, 8mm thick.",
+      "success": true,
+      "accuracy": {
+        "part_id": "mech.flange_4bolt_d80",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 1.0000760042541348,
+        "volume_error_pct": 0.0076004254134787175,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 1232,
+        "ground_truth_face_count": 1168,
+        "hausdorff_mm": 6.237158097836942,
+        "voxel_iou": 1.0,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.9999049946823315,
+        "notes": [
+          "Feature counts not yet auto-computed in v1."
+        ]
+      },
+      "error": null,
+      "elapsed_seconds": 1.07
+    },
+    {
+      "part_id": "mech.flange_4bolt_d80",
+      "prompt": "I need a round mounting flange - 80mm OD, 30mm ID, 4 6mm holes evenly spaced on a 60mm PCD.",
+      "success": true,
+      "accuracy": {
+        "part_id": "mech.flange_4bolt_d80",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 1.0000760042541348,
+        "volume_error_pct": 0.0076004254134787175,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 1232,
+        "ground_truth_face_count": 1168,
+        "hausdorff_mm": 7.474809255447446,
+        "voxel_iou": 1.0,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.9999049946823315,
+        "notes": [
+          "Feature counts not yet auto-computed in v1."
+        ]
+      },
+      "error": null,
+      "elapsed_seconds": 1.414
+    },
+    {
+      "part_id": "enc.heatsink_finned_40x40",
+      "prompt": "Make a 40\u00d740\u00d725mm aluminum heatsink with 6 vertical fins and two \u23003 mounting holes through the base.",
+      "success": true,
+      "accuracy": {
+        "part_id": "enc.heatsink_finned_40x40",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "bbox_error_max_mm": 0.5,
+        "volume_ratio": 0.9901773497475291,
+        "volume_error_pct": 0.9822650252470866,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 324,
+        "ground_truth_face_count": 276,
+        "hausdorff_mm": 6.503638839040796,
+        "voxel_iou": 0.9142857142857143,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.61629311575584,
+        "notes": [
+          "Feature counts not yet auto-computed in v1."
+        ]
+      },
+      "error": null,
+      "elapsed_seconds": 0.725
+    },
+    {
+      "part_id": "enc.heatsink_finned_40x40",
+      "prompt": "Design a finned heatsink: 40\u00d740mm base, 6mm tall base, 6 fins each 2mm thick \u00d7 19mm tall.",
+      "success": true,
+      "accuracy": {
+        "part_id": "enc.heatsink_finned_40x40",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "bbox_error_max_mm": 0.5,
+        "volume_ratio": 0.9901773497475291,
+        "volume_error_pct": 0.9822650252470866,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 324,
+        "ground_truth_face_count": 276,
+        "hausdorff_mm": 7.203151883781463,
+        "voxel_iou": 0.9142857142857143,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.61629311575584,
+        "notes": [
+          "Feature counts not yet auto-computed in v1."
+        ]
+      },
+      "error": null,
+      "elapsed_seconds": 0.612
+    },
+    {
+      "part_id": "enc.heatsink_finned_40x40",
+      "prompt": "I want a CPU-style heatsink, 40\u00d740 footprint, 6 parallel fins, 2 mounting holes in the base.",
+      "success": true,
+      "accuracy": {
+        "part_id": "enc.heatsink_finned_40x40",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.5
+        ],
+        "bbox_error_max_mm": 0.5,
+        "volume_ratio": 0.9901773497475291,
+        "volume_error_pct": 0.9822650252470866,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 324,
+        "ground_truth_face_count": 276,
+        "hausdorff_mm": 6.354001712758846,
+        "voxel_iou": 0.9142857142857143,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.61629311575584,
+        "notes": [
+          "Feature counts not yet auto-computed in v1."
+        ]
+      },
+      "error": null,
+      "elapsed_seconds": 0.539
+    },
+    {
+      "part_id": "mech.hex_bolt_m8x30",
+      "prompt": "Make a standard M8 hex bolt with a 30mm shank.",
+      "success": true,
+      "accuracy": {
+        "part_id": "mech.hex_bolt_m8x30",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 1.0008115434440292,
+        "volume_error_pct": 0.0811543444029228,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 532,
+        "ground_truth_face_count": 276,
+        "hausdorff_mm": 2.433257645323143,
+        "voxel_iou": 1.0,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.9989855706949634,
+        "notes": []
+      },
+      "error": null,
+      "elapsed_seconds": 0.215
+    },
+    {
+      "part_id": "mech.hex_bolt_m8x30",
+      "prompt": "Design a hex-head M8 x 30 bolt, ISO standard.",
+      "success": true,
+      "accuracy": {
+        "part_id": "mech.hex_bolt_m8x30",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 1.0008115434440292,
+        "volume_error_pct": 0.0811543444029228,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 532,
+        "ground_truth_face_count": 276,
+        "hausdorff_mm": 2.2094824501327364,
+        "voxel_iou": 1.0,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.9989855706949634,
+        "notes": []
+      },
+      "error": null,
+      "elapsed_seconds": 0.223
+    },
+    {
+      "part_id": "mech.hex_bolt_m8x30",
+      "prompt": "I need an M8x30 hex bolt for steel-on-steel assembly.",
+      "success": true,
+      "accuracy": {
+        "part_id": "mech.hex_bolt_m8x30",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 1.0008115434440292,
+        "volume_error_pct": 0.0811543444029228,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 532,
+        "ground_truth_face_count": 276,
+        "hausdorff_mm": 2.2466519258047124,
+        "voxel_iou": 1.0,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.9989855706949634,
+        "notes": []
+      },
+      "error": null,
+      "elapsed_seconds": 0.206
+    },
+    {
+      "part_id": "print.knob_knurled_d30",
+      "prompt": "Make a knurled control knob: 30mm diameter, 20mm tall, with a 6mm shaft bore.",
+      "success": true,
+      "accuracy": {
+        "part_id": "print.knob_knurled_d30",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 0.9998471852325985,
+        "volume_error_pct": 0.015281476740147681,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 1920,
+        "ground_truth_face_count": 1856,
+        "hausdorff_mm": 3.798914293308011,
+        "voxel_iou": 1.0,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.9998089815407482,
+        "notes": [
+          "Feature counts not yet auto-computed in v1."
+        ]
+      },
+      "error": null,
+      "elapsed_seconds": 0.909
+    },
+    {
+      "part_id": "print.knob_knurled_d30",
+      "prompt": "Design a knurled knob D30 x 20mm for a 6mm shaft, with 18 grip flutes around the circumference.",
+      "success": true,
+      "accuracy": {
+        "part_id": "print.knob_knurled_d30",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 0.9998471852325985,
+        "volume_error_pct": 0.015281476740147681,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 1920,
+        "ground_truth_face_count": 1856,
+        "hausdorff_mm": 3.5093722606990148,
+        "voxel_iou": 1.0,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.9998089815407482,
+        "notes": [
+          "Feature counts not yet auto-computed in v1."
+        ]
+      },
+      "error": null,
+      "elapsed_seconds": 1.023
+    },
+    {
+      "part_id": "print.knob_knurled_d30",
+      "prompt": "I need a 3D-printable knob with knurled grip - 30mm OD, 20mm tall, fits a 6mm shaft.",
+      "success": true,
+      "accuracy": {
+        "part_id": "print.knob_knurled_d30",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 0.9998471852325985,
+        "volume_error_pct": 0.015281476740147681,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 1920,
+        "ground_truth_face_count": 1856,
+        "hausdorff_mm": 3.7009149659378533,
+        "voxel_iou": 1.0,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.9998089815407482,
+        "notes": [
+          "Feature counts not yet auto-computed in v1."
+        ]
+      },
+      "error": null,
+      "elapsed_seconds": 0.953
+    },
+    {
+      "part_id": "mech.shaft_keyed_d20",
+      "prompt": "Make a keyed shaft, 20mm diameter, 80mm long, with a 4\u00d73mm keyway slot.",
+      "success": true,
+      "accuracy": {
+        "part_id": "mech.shaft_keyed_d20",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 0.9672761697890233,
+        "volume_error_pct": 3.272383021097669,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 560,
+        "ground_truth_face_count": 268,
+        "hausdorff_mm": 5.390954733539942,
+        "voxel_iou": 0.9927553730982854,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.9163792677471296,
+        "notes": []
+      },
+      "error": null,
+      "elapsed_seconds": 1.367
+    },
+    {
+      "part_id": "mech.shaft_keyed_d20",
+      "prompt": "Design a \u230020\u00d780mm shaft with a standard keyway: 4mm wide, 3mm deep.",
+      "success": true,
+      "accuracy": {
+        "part_id": "mech.shaft_keyed_d20",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 0.9672761697890233,
+        "volume_error_pct": 3.272383021097669,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 560,
+        "ground_truth_face_count": 268,
+        "hausdorff_mm": 4.578917288219826,
+        "voxel_iou": 0.9927553730982854,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.9163792677471296,
+        "notes": []
+      },
+      "error": null,
+      "elapsed_seconds": 1.224
+    },
+    {
+      "part_id": "mech.shaft_keyed_d20",
+      "prompt": "I need a 20mm shaft 80mm long, single keyway 4mm \u00d7 3mm, mild steel.",
+      "success": true,
+      "accuracy": {
+        "part_id": "mech.shaft_keyed_d20",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 0.9672761697890233,
+        "volume_error_pct": 3.272383021097669,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 560,
+        "ground_truth_face_count": 268,
+        "hausdorff_mm": 4.203193763181741,
+        "voxel_iou": 0.9927553730982854,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.9163792677471296,
+        "notes": []
+      },
+      "error": null,
+      "elapsed_seconds": 1.291
+    },
+    {
+      "part_id": "mech.spur_gear_20t_m2",
+      "prompt": "Make a 20-tooth spur gear with module 2 and a 12mm bore, 10mm thick.",
+      "success": true,
+      "accuracy": {
+        "part_id": "mech.spur_gear_20t_m2",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 1.0544308171885666,
+        "volume_error_pct": 5.443081718856657,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 816,
+        "ground_truth_face_count": 880,
+        "hausdorff_mm": 4.2250870477116615,
+        "voxel_iou": 0.96,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.9219614785142918,
+        "notes": [
+          "Feature counts not yet auto-computed in v1."
+        ]
+      },
+      "error": null,
+      "elapsed_seconds": 0.699
+    },
+    {
+      "part_id": "mech.spur_gear_20t_m2",
+      "prompt": "Design a spur gear: 20 teeth, module 2.0, face width 10mm, central hole 12mm.",
+      "success": true,
+      "accuracy": {
+        "part_id": "mech.spur_gear_20t_m2",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 1.0544308171885666,
+        "volume_error_pct": 5.443081718856657,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 816,
+        "ground_truth_face_count": 880,
+        "hausdorff_mm": 4.5792899901861235,
+        "voxel_iou": 0.96,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.9219614785142918,
+        "notes": [
+          "Feature counts not yet auto-computed in v1."
+        ]
+      },
+      "error": null,
+      "elapsed_seconds": 0.656
+    },
+    {
+      "part_id": "mech.spur_gear_20t_m2",
+      "prompt": "I need a 20T m=2 spur gear, 10mm wide, 12mm bore for a 5HP transmission.",
+      "success": true,
+      "accuracy": {
+        "part_id": "mech.spur_gear_20t_m2",
+        "passed": true,
+        "bbox_error_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "bbox_error_max_mm": 0.0,
+        "volume_ratio": 1.0544308171885666,
+        "volume_error_pct": 5.443081718856657,
+        "candidate_manifold": true,
+        "candidate_watertight": true,
+        "candidate_face_count": 816,
+        "ground_truth_face_count": 880,
+        "hausdorff_mm": 4.075018211278451,
+        "voxel_iou": 0.96,
+        "holes_match": null,
+        "pockets_match": null,
+        "score": 0.9219614785142918,
+        "notes": [
+          "Feature counts not yet auto-computed in v1."
+        ]
+      },
+      "error": null,
+      "elapsed_seconds": 0.634
+    }
+  ]
+}
